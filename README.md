@@ -116,40 +116,47 @@ Every "Download CV" button and the `/cv` short link point at that file.
 
 ---
 
-## Deploy to Render
+## Live deployment
 
-### Option A: Blueprint (recommended)
+The site is live at **https://sampotency-portfolio.onrender.com**, served from
+`github.com/sampotency-creator/portfolio` (branch `main`).
 
-1. Push this folder to a GitHub repository.
-2. In Render, choose **New → Blueprint** and select the repository.
-3. Apply. `render.yaml` creates a static site with the publish directory `public`, security
-   headers, asset caching and the `/cv` rewrite.
-
-### Option B: Manual static site
-
-| Setting | Value |
+| Render setting | Value |
 | --- | --- |
 | Service type | Static Site |
-| Build command | leave empty (no build step) or `echo "no build required"` |
+| Service name | `sampotency-portfolio` |
+| Repository | Public Git repository, `https://github.com/sampotency-creator/portfolio` |
+| Branch | `main` |
+| Build command | `echo "no build step"` |
 | Publish directory | `public` |
-| Node version | not required |
+| Environment variables | none |
 
-No environment variables and no secrets are needed. Nothing in this project reads a key,
-and there is no server process to configure.
+Two things are configured in the Render dashboard rather than in this repository, because the
+service was created from a public repository URL instead of a Blueprint:
 
-### After the first deploy
+* **Redirects/Rewrites**: `/cv` rewrites to `/assets/cv/sampotency-okoh-cv.pdf`, so
+  https://sampotency-portfolio.onrender.com/cv always serves the current CV.
+* **Headers**: `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`
+  and `Permissions-Policy: geolocation=(), microphone=(), camera=()` on `/*`, plus
+  `Cache-Control: public, max-age=604800` on `/assets/*`.
 
-Render assigns a URL such as `https://sampotency-portfolio.onrender.com`. Set it in three places
-so search engines and link previews point at the right address:
+`render.yaml` in this repository describes the same configuration for anyone who deploys it as a
+Blueprint instead. Blueprint deploys also get pull request previews and automatic deploys on
+push. A service created from a public repository URL does not, so publishing an edit is two steps:
 
-1. `public/index.html`: uncomment and fill `<link rel="canonical">` and `<meta property="og:url">`.
-2. `public/sitemap.xml`: replace `your-site.onrender.com`.
-3. `public/robots.txt`: replace the sitemap URL.
+1. Commit and push to `main`.
+2. In Render, open the service and choose **Manual Deploy → Deploy latest commit**.
 
-Then add a custom domain in Render under **Settings → Custom Domains** and repeat the three edits
-if the domain changes.
+### Creating it again from scratch
 
----
+1. In Render, choose **New → Static Site**.
+2. Select **Public Git Repository** and enter `https://github.com/sampotency-creator/portfolio`.
+3. Name it, keep branch `main`, set the build command to `echo "no build step"` and the publish
+   directory to `public`, then deploy.
+4. Add the rewrite and headers above under **Redirects/Rewrites** and **Headers**.
+
+To use a custom domain, add it under **Settings → Custom Domains**, then update the canonical URL
+and `og:url` in `public/index.html`, `public/sitemap.xml` and `public/robots.txt`.
 
 ## Quality notes
 
@@ -183,7 +190,7 @@ no statistics.
 - [ ] The GitHub profile and LinkedIn links open correctly.
 - [ ] The WhatsApp button opens a chat with +234 706 779 6493 and a pre-filled message.
 - [ ] The email link opens a message to sampotency@gmail.com.
-- [ ] Both "Download CV" buttons download the current PDF, and `/cv` serves it.
+- [x] Both "Download CV" buttons download the current PDF, and `/cv` serves it.
 - [ ] The portrait loads at every screen size without distortion.
 - [ ] No console errors, no broken images, no placeholder text.
 
