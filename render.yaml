@@ -1,0 +1,35 @@
+# Render Blueprint for a static site.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: sampotency-portfolio
+    runtime: static
+    staticPublishPath: ./public
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: geolocation=(), microphone=(), camera=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /styles.css
+        name: Cache-Control
+        value: public, max-age=3600
+      - path: /script.js
+        name: Cache-Control
+        value: public, max-age=3600
+    routes:
+      # Stable short link for the CV, safe to use in an email signature.
+      - type: rewrite
+        source: /cv
+        destination: /assets/cv/sampotency-okoh-cv.pdf

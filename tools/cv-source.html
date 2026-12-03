@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sampotency Okoh | Curriculum Vitae</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 12mm; }
+
+  :root {
+    --ink: #10161f;
+    --muted: #55637a;
+    --line: #d8dee8;
+    --accent: #1f5fd0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 9.4pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+
+  a { color: var(--ink); text-decoration: none; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16pt;
+    padding-bottom: 9pt;
+    border-bottom: 2pt solid var(--ink);
+  }
+
+  .header__name { font-size: 23pt; line-height: 1.05; letter-spacing: -0.02em; }
+
+  .header__role {
+    margin-top: 4pt;
+    font-size: 9.6pt;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .header__contact {
+    text-align: right;
+    font-size: 8.6pt;
+    line-height: 1.55;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .header__contact strong { color: var(--ink); font-weight: 600; }
+
+  .section { margin-top: 11pt; }
+
+  .section__title {
+    font-size: 8.4pt;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 3pt;
+    border-bottom: 0.8pt solid var(--line);
+    margin-bottom: 6pt;
+  }
+
+  p { margin: 0 0 5pt; }
+
+  .lead { font-size: 9.6pt; }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    align-items: baseline;
+  }
+
+  .role__title { font-size: 10.2pt; }
+  .role__org { color: var(--muted); font-size: 9pt; }
+  .role__dates { color: var(--muted); font-size: 8.4pt; white-space: nowrap; }
+
+  ul { margin: 4pt 0 0; padding-left: 12pt; }
+  li { margin-bottom: 2.6pt; }
+  li::marker { color: var(--accent); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 22pt; }
+
+  .skill-group { margin-bottom: 5pt; break-inside: avoid; }
+  .skill-group h4 { font-size: 8.8pt; margin-bottom: 2pt; }
+  .skill-group p { margin: 0; color: var(--muted); font-size: 8.8pt; }
+
+  .project { margin-bottom: 7pt; break-inside: avoid; }
+  .project h3 { font-size: 9.8pt; }
+  .project__meta { color: var(--muted); font-size: 8.4pt; margin: 1pt 0 2.5pt; }
+  .project p { margin: 0 0 2pt; }
+
+  .note { color: var(--muted); font-size: 8.4pt; }
+
+  .page-break { break-before: page; }
+
+  .footer {
+    margin-top: 12pt;
+    padding-top: 6pt;
+    border-top: 0.8pt solid var(--line);
+    color: var(--muted);
+    font-size: 7.8pt;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <h1 class="header__name">Sampotency Okoh</h1>
+    <p class="header__role">Aspiring AI Engineer &nbsp;|&nbsp; Python Programmer &nbsp;|&nbsp; Software Developer</p>
+  </div>
+  <div class="header__contact">
+    <div><strong>sampotency@gmail.com</strong></div>
+    <div>+234 706 779 6493 (WhatsApp)</div>
+    <div>linkedin.com/in/sampotency-okoh-034468226</div>
+    <div>github.com/sampotency-creator</div>
+    <div>Nigeria</div>
+  </div>
+</header>
+
+<section class="section">
+  <h2 class="section__title">Profile</h2>
+  <p class="lead">Emerging technology professional developing practical competencies in Python programming and AI engineering. Four years of classroom teaching built a habit of explaining complex ideas clearly, planning work to a deadline and improving through feedback. I build small, complete tools, test them, and publish the code. Currently seeking an AI engineering, Python development or software development internship or entry-level role.</p>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Technical skills</h2>
+  <div class="two-col">
+    <div class="skill-group">
+      <h4>Programming</h4>
+      <p>Python (project experience), data structures and algorithms, object-oriented programming, problem solving</p>
+    </div>
+    <div class="skill-group">
+      <h4>AI and data</h4>
+      <p>AI engineering foundations, NumPy, AI API integration, data processing</p>
+    </div>
+    <div class="skill-group">
+      <h4>Development tools</h4>
+      <p>Git, GitHub, Linux, Visual Studio Code, GitHub Codespaces</p>
+    </div>
+    <div class="skill-group">
+      <h4>Backend and integration</h4>
+      <p>REST APIs, JSON, API integration, command-line application design</p>
+    </div>
+  </div>
+  <p class="note">Levels are stated plainly: foundational, developing, or applied in a public project. No percentage scores.</p>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Projects</h2>
+
+  <div class="project">
+    <h3>CampusFlow &nbsp;·&nbsp; Python campus IT helpdesk</h3>
+    <p class="project__meta">Python 3.12, standard library, unittest &nbsp;|&nbsp; github.com/sampotency-creator/campusflow-team-sampotency-ikwuje</p>
+    <p>A command-line ticket system built in a team sprint repository. Tickets move through open, in progress and resolved states, with a duplicate warning, a priority-sorted work queue and an SLA attention queue. SLA targets are critical 1 hour, high 4 hours, medium 24 hours and low 48 hours, with due-soon flags inside 240 minutes. Covered by a unittest suite across nine modules, including SLA ordering and event atomicity.</p>
+  </div>
+
+  <div class="project">
+    <h3>Potency &nbsp;·&nbsp; Python foundations</h3>
+    <p class="project__meta">Python, json, csv, statistics, datetime &nbsp;|&nbsp; github.com/sampotency-creator/potency</p>
+    <p>Learning repository holding a student grade calculator for nine subjects and a terminal academic management system that persists records in JSON, exports CSV and reports summary statistics.</p>
+  </div>
+
+  <div class="project">
+    <h3>Mystery Island &nbsp;·&nbsp; text adventure design</h3>
+    <p class="project__meta">Game design, state modelling &nbsp;|&nbsp; github.com/sampotency-creator/MYSTERY-ISLAND</p>
+    <p>Design for a text-based adventure in which the player explores locations, collects objects, solves simple puzzles and either escapes or runs out of energy. The repository documents the design; implementation is the next stage.</p>
+  </div>
+
+  <div class="project">
+    <h3>Recoding Exercises &nbsp;·&nbsp; Python and API practice</h3>
+    <p class="project__meta">Python, REST API, python-dotenv, JSON &nbsp;|&nbsp; github.com/sampotency-creator/recoding-excercise</p>
+    <p>Exercise repository including a JSON-backed ticket store that led into CampusFlow, environment configuration for API keys, and a first chat completion request to a hosted model through an OpenAI-compatible endpoint.</p>
+  </div>
+</section>
+
+<section class="section page-break">
+  <h2 class="section__title">Experience</h2>
+
+  <div class="row">
+    <div>
+      <h3 class="role__title">Teacher</h3>
+      <p class="role__org">King's Influential Academy, Igumale, Benue State, Nigeria</p>
+    </div>
+    <p class="role__dates">September 2019 to August 2023</p>
+  </div>
+  <ul>
+    <li>Planned and delivered lessons, turning a syllabus into sequences students could follow.</li>
+    <li>Explained difficult ideas in plain language, adjusting the explanation until a class understood.</li>
+    <li>Assessed progress and gave feedback students could act on.</li>
+    <li>Mentored learners and coordinated with colleagues and supervisors.</li>
+    <li>Worked with feedback from school leadership and changed how I taught.</li>
+  </ul>
+
+  <div class="row" style="margin-top:8pt">
+    <div>
+      <h3 class="role__title">Independent software practice</h3>
+      <p class="role__org">Python and AI engineering, project work on GitHub</p>
+    </div>
+    <p class="role__dates">2023 to present</p>
+  </div>
+  <ul>
+    <li>Built and documented Python projects, from a grade calculator to CampusFlow, a helpdesk with SLA tracking and unit tests.</li>
+    <li>Studied programming fundamentals, object-oriented design, data structures and algorithms, NumPy, REST APIs, Git and Linux.</li>
+    <li>Worked in a team sprint repository using a Git workflow and an automated test suite.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Education and professional development</h2>
+  <div class="row">
+    <div>
+      <h3 class="role__title">Learn2Earn Fellowship</h3>
+      <p class="role__org">Fellowship participant: Python and AI engineering fundamentals</p>
+    </div>
+    <p class="role__dates">Ongoing</p>
+  </div>
+  <ul>
+    <li>Structured learning in Python and AI engineering fundamentals alongside applied project work.</li>
+  </ul>
+
+  <div class="row" style="margin-top:8pt">
+    <div>
+      <h3 class="role__title">Self-directed engineering curriculum</h3>
+      <p class="role__org">Programming fundamentals, OOP, algorithms, NumPy, APIs, Git, Linux</p>
+    </div>
+    <p class="role__dates">2023 to present</p>
+  </div>
+  <ul>
+    <li>Each topic is applied by building something small and complete, then published on GitHub for inspection.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Additional strengths</h2>
+  <div class="two-col">
+    <div class="skill-group"><h4>Communication</h4><p>Explaining technical work clearly, in writing and in person.</p></div>
+    <div class="skill-group"><h4>Leadership</h4><p>Owning a class, a plan and the outcomes that follow.</p></div>
+    <div class="skill-group"><h4>Research</h4><p>Reading documentation properly before building.</p></div>
+    <div class="skill-group"><h4>Mentoring</h4><p>Guiding others past the point where they would have stopped.</p></div>
+  </div>
+</section>
+
+<div class="footer">
+  <span>Sampotency Okoh · Curriculum Vitae</span>
+  <span>github.com/sampotency-creator · sampotency@gmail.com</span>
+</div>
+
+</body>
+</html>
